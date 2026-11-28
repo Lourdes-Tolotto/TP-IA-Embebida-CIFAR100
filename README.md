@@ -16,6 +16,15 @@ La compacta reduce aproximadamente un 95 % los MACs y un 58 % el pico de activac
 
 Las métricas de tamaño, memoria y cómputo de la compacta entran en Plata. El criterio de accuracy para ese nivel es 62 % en el test oficial. La próxima comparación es con la misma arquitectura entrenada por destilación usando la ResNet-56 como docente.
 
+## Archivos de la compacta entrenada
+
+- [compacta.onnx](salidas/compacta.onnx) es el modelo para correr el evaluador.
+- [compacta.pth](salidas/compacta.pth) contiene el checkpoint de PyTorch.
+- [compacta.log.json](salidas/compacta.log.json) registra la configuración y el historial de entrenamiento.
+- [compacta_validacion.json](salidas/compacta_validacion.json) contiene las métricas de tamaño, cómputo y accuracy en validación.
+
+Para evaluar el modelo ya entrenado, prepará el entorno con `IAE_1.ipynb` y copiá la carpeta `salidas/` de este repo a `IA_Embebida/evaluaciones/tp_cifar100/salidas/` en el clon de la cátedra. Después ejecutá las primeras dos celdas de código de `IAE_4.ipynb`. La destilación también usa el JSON de validación de la compacta como referencia.
+
 ## Notebooks
 
 | Notebook | Qué contiene |
@@ -40,6 +49,6 @@ git -C IA_Embebida checkout b576e1820270877fabf495a3f7b81fb3b6e72a6a
 4. Para reproducir la destilación, ejecutá `IAE_Destilacion_Reproducible.ipynb`. Su configuración inicial usa una GPU NVIDIA compatible con CUDA 12.1. Con `USAR_GPU = False` entrena en CPU.
 5. Elegí el modelo usando validación. Para la evaluación oficial, seleccioná su nombre en `IAE_4.ipynb` y activá `MODELO_ELEGIDO`. Esa celda evalúa en CPU con el test completo.
 
-Los notebooks guardan los modelos, checkpoints y JSON de resultados en `IA_Embebida/evaluaciones/tp_cifar100/salidas/`. Las salidas ejecutadas de la primera corrida están incluidas en los notebooks. Los archivos ONNX y los JSON originales de esa corrida están pendientes de incorporarse al repo.
+Los notebooks guardan los modelos, checkpoints y JSON de resultados en `IA_Embebida/evaluaciones/tp_cifar100/salidas/`. Las salidas de la primera corrida se pueden consultar en los notebooks y en la carpeta `salidas/` de este repo.
 
 [Consigna de la cátedra](https://github.com/FIUBA-Posgrado-Inteligencia-Artificial/IA_Embebida/blob/b576e1820270877fabf495a3f7b81fb3b6e72a6a/evaluaciones/tp_cifar100/ENUNCIADO.md)

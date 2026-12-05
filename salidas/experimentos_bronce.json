@@ -1,0 +1,80 @@
+[
+  {
+    "experimento": "bronce_a_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": ".espdl estimado 144 KB; entra en Bronce",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 32, 1, 2, 1), ('basic', 32, 3, 1, 1), ('basic', 64, 1, 2, 1)]}",
+    "parametros": 120340,
+    "macs": 18442496,
+    "pico_activaciones_bytes": 24576
+  },
+  {
+    "experimento": "bronce_b_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": ".espdl estimado 144 KB; entra en Bronce",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 32, 1, 2, 1), ('basic', 32, 2, 1, 1), ('basic', 48, 2, 2, 1)]}",
+    "parametros": 120516,
+    "macs": 15016640,
+    "pico_activaciones_bytes": 24576
+  },
+  {
+    "experimento": "bronce_d_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": ".espdl estimado 152 KB; entra en Bronce",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (24, 1), 'stages': [('dws', 40, 1, 2, 1), ('basic', 40, 2, 1, 1), ('basic', 64, 1, 2, 1)]}",
+    "parametros": 128516,
+    "macs": 19714304,
+    "pico_activaciones_bytes": 30720
+  },
+  {
+    "experimento": "bronce_a_30ep",
+    "tecnica": "Selección: 30 épocas",
+    "notas": "",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 32, 1, 2, 1), ('basic', 32, 3, 1, 1), ('basic', 64, 1, 2, 1)]}",
+    "parametros": 120340,
+    "macs": 18442496,
+    "pico_activaciones_bytes": 24576,
+    "val_final": 0.5688
+  },
+  {
+    "experimento": "bronce_b_30ep",
+    "tecnica": "Selección: 30 épocas",
+    "notas": "",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 32, 1, 2, 1), ('basic', 32, 2, 1, 1), ('basic', 48, 2, 2, 1)]}",
+    "parametros": 120516,
+    "macs": 15016640,
+    "pico_activaciones_bytes": 24576,
+    "val_final": 0.5852
+  },
+  {
+    "experimento": "bronce_d_30ep",
+    "tecnica": "Selección: 30 épocas",
+    "notas": "",
+    "fecha": "2026-12-03 14:48",
+    "cfg": "{'stem': (24, 1), 'stages': [('dws', 40, 1, 2, 1), ('basic', 40, 2, 1, 1), ('basic', 64, 1, 2, 1)]}",
+    "parametros": 128516,
+    "macs": 19714304,
+    "pico_activaciones_bytes": 30720,
+    "val_final": 0.5772
+  },
+  {
+    "experimento": "bronce_b",
+    "tecnica": "Entrenamiento base (CE)",
+    "notas": "",
+    "fecha": "2026-12-03 16:33",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 32, 1, 2, 1), ('basic', 32, 2, 1, 1), ('basic', 48, 2, 2, 1)]}",
+    "parametros": 120852,
+    "macs": 15016640,
+    "pico_activaciones_bytes": 24576,
+    "pesos_bytes": 145600,
+    "acc_float": 0.6446078431372549,
+    "acc_int8": 0.6341354723707665,
+    "particion": "validacion",
+    "score": 0.1346222178696065
+  }
+]

@@ -1,0 +1,220 @@
+{
+  "modelo": "bronce_b",
+  "args": {
+    "modelo": "bronce_b",
+    "epocas": "200",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "bronce_b",
+    "salidas": "C:\\Users\\santi\\OneDrive\\Documentos\\CEIA\\repo_ceia\\ia_embebida\\TP-IA-Embebida-CIFAR100\\tp_cifar100\\salidas"
+  },
+  "parametros": 121284,
+  "val_final": 0.6438,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.2678,
+      "seg": 136
+    },
+    {
+      "epoca": 10,
+      "val": 0.2196,
+      "seg": 287
+    },
+    {
+      "epoca": 15,
+      "val": 0.2828,
+      "seg": 439
+    },
+    {
+      "epoca": 20,
+      "val": 0.3618,
+      "seg": 592
+    },
+    {
+      "epoca": 25,
+      "val": 0.4082,
+      "seg": 746
+    },
+    {
+      "epoca": 30,
+      "val": 0.4286,
+      "seg": 899
+    },
+    {
+      "epoca": 35,
+      "val": 0.3608,
+      "seg": 1053
+    },
+    {
+      "epoca": 40,
+      "val": 0.411,
+      "seg": 1206
+    },
+    {
+      "epoca": 45,
+      "val": 0.4364,
+      "seg": 1360
+    },
+    {
+      "epoca": 50,
+      "val": 0.4318,
+      "seg": 1515
+    },
+    {
+      "epoca": 55,
+      "val": 0.4576,
+      "seg": 1674
+    },
+    {
+      "epoca": 60,
+      "val": 0.4606,
+      "seg": 1830
+    },
+    {
+      "epoca": 65,
+      "val": 0.4488,
+      "seg": 1987
+    },
+    {
+      "epoca": 70,
+      "val": 0.4594,
+      "seg": 2144
+    },
+    {
+      "epoca": 75,
+      "val": 0.4126,
+      "seg": 2301
+    },
+    {
+      "epoca": 80,
+      "val": 0.3384,
+      "seg": 2459
+    },
+    {
+      "epoca": 85,
+      "val": 0.4152,
+      "seg": 2617
+    },
+    {
+      "epoca": 90,
+      "val": 0.4216,
+      "seg": 2775
+    },
+    {
+      "epoca": 95,
+      "val": 0.4208,
+      "seg": 2932
+    },
+    {
+      "epoca": 100,
+      "val": 0.454,
+      "seg": 3090
+    },
+    {
+      "epoca": 105,
+      "val": 0.4732,
+      "seg": 3249
+    },
+    {
+      "epoca": 110,
+      "val": 0.4408,
+      "seg": 3407
+    },
+    {
+      "epoca": 115,
+      "val": 0.4856,
+      "seg": 3564
+    },
+    {
+      "epoca": 120,
+      "val": 0.4588,
+      "seg": 3722
+    },
+    {
+      "epoca": 125,
+      "val": 0.5264,
+      "seg": 3879
+    },
+    {
+      "epoca": 130,
+      "val": 0.471,
+      "seg": 4037
+    },
+    {
+      "epoca": 135,
+      "val": 0.4848,
+      "seg": 4194
+    },
+    {
+      "epoca": 140,
+      "val": 0.5028,
+      "seg": 4351
+    },
+    {
+      "epoca": 145,
+      "val": 0.5434,
+      "seg": 4509
+    },
+    {
+      "epoca": 150,
+      "val": 0.5542,
+      "seg": 4666
+    },
+    {
+      "epoca": 155,
+      "val": 0.556,
+      "seg": 4823
+    },
+    {
+      "epoca": 160,
+      "val": 0.5524,
+      "seg": 4980
+    },
+    {
+      "epoca": 165,
+      "val": 0.5638,
+      "seg": 5139
+    },
+    {
+      "epoca": 170,
+      "val": 0.5898,
+      "seg": 5302
+    },
+    {
+      "epoca": 175,
+      "val": 0.6018,
+      "seg": 5460
+    },
+    {
+      "epoca": 180,
+      "val": 0.6166,
+      "seg": 5618
+    },
+    {
+      "epoca": 185,
+      "val": 0.622,
+      "seg": 5776
+    },
+    {
+      "epoca": 190,
+      "val": 0.6328,
+      "seg": 5933
+    },
+    {
+      "epoca": 195,
+      "val": 0.6376,
+      "seg": 6090
+    },
+    {
+      "epoca": 200,
+      "val": 0.6438,
+      "seg": 6248
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "modelo": "bronce_d_30ep",
+  "args": {
+    "modelo": "bronce_d_30ep",
+    "epocas": "30",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "bronce_d_30ep",
+    "salidas": "C:\\Users\\santi\\OneDrive\\Documentos\\CEIA\\repo_ceia\\ia_embebida\\TP-IA-Embebida-CIFAR100\\tp_cifar100\\salidas"
+  },
+  "parametros": 129268,
+  "val_final": 0.5772,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.2828,
+      "seg": 209
+    },
+    {
+      "epoca": 10,
+      "val": 0.38,
+      "seg": 420
+    },
+    {
+      "epoca": 15,
+      "val": 0.4002,
+      "seg": 631
+    },
+    {
+      "epoca": 20,
+      "val": 0.4812,
+      "seg": 841
+    },
+    {
+      "epoca": 25,
+      "val": 0.5418,
+      "seg": 1052
+    },
+    {
+      "epoca": 30,
+      "val": 0.5772,
+      "seg": 1269
+    }
+  ]
+}

@@ -78,6 +78,27 @@ def _buscar_uv() -> str:
     return uv
 
 
+# Envuelve modelos.construir para respetar cfg["act"] ("relu" por defecto o "relu6").
+# modelos.py de la cátedra no tiene esa opción; se inyecta sin modificar sus archivos.
+_CONSTRUIR_CON_ACT = (
+    "import torch.nn as nn\n"
+    "_construir_orig = modelos.construir\n"
+    "def _a_relu6(modulo):\n"
+    "    for nombre, hijo in modulo.named_children():\n"
+    "        if isinstance(hijo, nn.ReLU):\n"
+    "            setattr(modulo, nombre, nn.ReLU6(inplace=True))\n"
+    "        else:\n"
+    "            _a_relu6(hijo)\n"
+    "def _construir(nombre_o_cfg, *a, **k):\n"
+    "    red = _construir_orig(nombre_o_cfg, *a, **k)\n"
+    "    cfg = modelos.CONFIGS[nombre_o_cfg] if isinstance(nombre_o_cfg, str) else nombre_o_cfg\n"
+    "    if cfg.get('act', 'relu') == 'relu6':\n"
+    "        _a_relu6(red)\n"
+    "    return red\n"
+    "modelos.construir = _construir\n"
+)
+
+
 class TP:
     """Acceso al TP: correr scripts en el entorno de uv y guardar resultados."""
 
@@ -159,13 +180,18 @@ class TP:
         """Entrena con entrenar.py de la cátedra registrando `cfg` en CONFIGS.
 
         Con teacher (ruta a un .pth con cfg + state_dict) usa la pérdida de Hinton.
+        Si cfg trae "act": "relu6", las ReLU de esa red pasan a ReLU6 (se exportan como
+        Clip). El docente no cambia salvo que su propio cfg lo pida. La clave queda
+        guardada en el cfg del .pth.
         Guarda <nombre>.pth, <nombre>.onnx y <nombre>.log.json en self.salidas.
         """
         codigo = ("import ast, sys\n"
-                  "from modelos import CONFIGS\n"
-                  "CONFIGS[sys.argv[1]] = ast.literal_eval(sys.argv.pop(2))\n"
-                  "from entrenar import main\n"
-                  "main()\n")
+                  "import modelos\n"
+                  + _CONSTRUIR_CON_ACT +
+                  "modelos.CONFIGS[sys.argv[1]] = ast.literal_eval(sys.argv.pop(2))\n"
+                  "import entrenar\n"
+                  "entrenar.construir = modelos.construir\n"
+                  "entrenar.main()\n")
         args = ["-c", codigo, nombre, repr(cfg), "--epocas", epocas, "--seed", seed,
                 "--nombre", nombre, "--salidas", self.salidas, *extra]
         if teacher is not None:

@@ -1,0 +1,76 @@
+{
+  "modelo": "bronce_b_kd_400ep_qat_lr0.0005",
+  "base": "/content/drive/MyDrive/tp_cifar100_salidas/bronce_b_kd_400ep.pth",
+  "tecnica": "QAT esp-ppq (S3)",
+  "args": {
+    "base": "/content/drive/MyDrive/tp_cifar100_salidas/bronce_b_kd_400ep.pth",
+    "nombre": "bronce_b_kd_400ep_qat_lr0.0005",
+    "epocas": "10",
+    "lr": "0.0005",
+    "wd": "0.0001",
+    "bs": "128",
+    "alpha": "0.5",
+    "T": "2.0",
+    "seed": "0",
+    "salidas": "/content/drive/MyDrive/tp_cifar100_salidas",
+    "max_pasos": "0"
+  },
+  "mejor_epoca": 9,
+  "int8_val_mejor": 0.6566399286987522,
+  "historia": [
+    {
+      "epoca": 0,
+      "int8_val": 0.642602495543672
+    },
+    {
+      "epoca": 1,
+      "int8_val": 0.6472816399286988,
+      "seg": 18
+    },
+    {
+      "epoca": 2,
+      "int8_val": 0.6463903743315508,
+      "seg": 36
+    },
+    {
+      "epoca": 3,
+      "int8_val": 0.6472816399286988,
+      "seg": 55
+    },
+    {
+      "epoca": 4,
+      "int8_val": 0.6506238859180036,
+      "seg": 73
+    },
+    {
+      "epoca": 5,
+      "int8_val": 0.6506238859180036,
+      "seg": 92
+    },
+    {
+      "epoca": 6,
+      "int8_val": 0.6504010695187166,
+      "seg": 110
+    },
+    {
+      "epoca": 7,
+      "int8_val": 0.6517379679144385,
+      "seg": 129
+    },
+    {
+      "epoca": 8,
+      "int8_val": 0.6510695187165776,
+      "seg": 148
+    },
+    {
+      "epoca": 9,
+      "int8_val": 0.6566399286987522,
+      "seg": 168
+    },
+    {
+      "epoca": 10,
+      "int8_val": 0.6550802139037433,
+      "seg": 186
+    }
+  ]
+}

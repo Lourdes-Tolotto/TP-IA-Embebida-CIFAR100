@@ -1,0 +1,16 @@
+{
+  "modelo": "bronce_b_kd_400ep_qat_lr0.0005.onnx",
+  "parametros": 120852,
+  "macs": 15016640,
+  "pico_activaciones_bytes": 24576,
+  "pico_en": "Conv /features/features.2/c2/c2.0/Conv",
+  "pesos_bytes": 145216,
+  "acc_int8": 0.6509,
+  "acc_float": 0.6507,
+  "niveles": [
+    "Bronce"
+  ],
+  "nivel": "Bronce",
+  "compite": true,
+  "score": 0.13442463822031037
+}

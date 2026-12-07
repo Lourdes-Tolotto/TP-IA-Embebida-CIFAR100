@@ -35,6 +35,7 @@ Para evaluar el modelo ya entrenado, prepará el entorno con `IAE_1.ipynb` y cop
 | [IAE_Destilacion_Reproducible.ipynb](IAE_Destilacion_Reproducible.ipynb) | Entrenamiento con destilación y comparación en validación. Prepara sus propios entornos y guarda las versiones usadas. |
 | [IAE_Compacta_Variante.ipynb](IAE_Compacta_Variante.ipynb) | Compacta v2 con destilación: un bloque más a 8 × 8 y 40 canales al final. Da 61,25 % INT8 en validación y 122,1 KB. |
 | [IAE_Bronce.ipynb](IAE_Bronce.ipynb) | Nivel Bronce: tres arquitecturas candidatas, selección con 30 épocas, entrenamiento base, destilación y cuantización. Cada paso queda en `salidas/experimentos_bronce.json`, con una tabla y un gráfico de accuracy contra score. Corre en local o en Colab. |
+| [IAE_Plata.ipynb](IAE_Plata.ipynb) | Nivel Plata: compacta v2 con destilación de 400 épocas y QAT. Registra cada paso en `salidas/experimentos_plata.json`. |
 
 [utilidades_tp.py](utilidades_tp.py) reúne la preparación del entorno, el entrenamiento, la medición en validación y el registro de experimentos. Lo usan los notebooks nuevos. Busca la carpeta de la cátedra en `tp_cifar100/` o en `IA_Embebida/evaluaciones/tp_cifar100/`.
 

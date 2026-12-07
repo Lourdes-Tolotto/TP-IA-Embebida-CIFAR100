@@ -208,7 +208,9 @@ def main():
     pasos = args.epocas * ((len(xtr) + args.bs - 1) // args.bs)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, pasos)
 
-    mejor = {"acc_int8": acc0, "epoca": 0, "state": None}
+    # La época 0 es el punto de partida: si ninguna época la mejora, se exporta tal cual.
+    mejor = {"acc_int8": acc0, "epoca": 0,
+             "state": {k: v.detach().cpu().clone() for k, v in red.state_dict().items()}}
     hist, t0 = [{"epoca": 0, "int8_val": acc0}], time.time()
     for ep in range(1, args.epocas + 1):
         red.train()
@@ -239,8 +241,7 @@ def main():
 
     # Exporta el mejor epoch con pesos en la grilla int8 y sin la cuantización simulada.
     red = red.cpu().eval()
-    if mejor["state"] is not None:
-        red.load_state_dict(mejor["state"])
+    red.load_state_dict(mejor["state"])
     for mod in red.modules():
         if P.is_parametrized(mod, "weight"):
             P.remove_parametrizations(mod, "weight", leave_parametrized=True)

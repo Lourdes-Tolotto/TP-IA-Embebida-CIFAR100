@@ -1,0 +1,13 @@
+{
+  "modelo": "bronce_b_kd_qat_lr0.0005.onnx",
+  "parametros": 120852,
+  "macs": 15016640,
+  "pico_activaciones_bytes": 24576,
+  "pico_en": "Conv /features/features.2/c2/c2.0/Conv",
+  "acc_int8": 0.6452762923351159,
+  "acc_float": 0.6437165775401069,
+  "pesos_bytes": 145216,
+  "particion": "validacion",
+  "n_calibracion": 512,
+  "n_validacion": 4488
+}

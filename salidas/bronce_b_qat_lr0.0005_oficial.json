@@ -1,0 +1,14 @@
+{
+  "modelo": "bronce_b_qat_lr0.0005.onnx",
+  "parametros": 120852,
+  "macs": 15016640,
+  "pico_activaciones_bytes": 24576,
+  "pico_en": "Conv /features/features.2/c2/c2.0/Conv",
+  "pesos_bytes": 145904,
+  "acc_int8": 0.6293,
+  "acc_float": 0.6317,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.13477863509196591
+}

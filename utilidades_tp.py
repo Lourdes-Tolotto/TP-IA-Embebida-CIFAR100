@@ -197,7 +197,33 @@ class TP:
         if teacher is not None:
             args += ["--teacher", teacher, "--alpha", alpha, "--T", T]
         self.python(*args)
+        if not self.tiene_activacion(nombre, cfg):
+            raise RuntimeError(f"{nombre}.onnx no tiene la activación pedida en cfg "
+                               f"({cfg.get('act', 'relu')}). ¿utilidades_tp.py está actualizado?")
         return json.loads((self.salidas / f"{nombre}.log.json").read_text(encoding="utf-8"))
+
+    def qat(self, base: str, nombre: str, epocas=10, lr=1e-4, alpha=0.5, T=2.0, seed=0) -> dict:
+        """QAT que imita la cuantización de esp-ppq para ESP32-S3 (ver qat_espdl.py).
+
+        Parte de <base>.pth (float) y deja <nombre>.onnx/.pth/.log.json en self.salidas
+        con la mejor época según la accuracy int8 en validación.
+        """
+        self.python(REPO / "qat_espdl.py", self.salidas / f"{base}.pth", nombre,
+                    "--epocas", epocas, "--lr", lr, "--alpha", alpha, "--T", T,
+                    "--seed", seed, "--salidas", self.salidas)
+        return json.loads((self.salidas / f"{nombre}.log.json").read_text(encoding="utf-8"))
+
+    def tiene_activacion(self, nombre: str, cfg: dict) -> bool:
+        """True si <nombre>.onnx existe y usa la activación de cfg (ReLU6 se exporta como Clip)."""
+        onnx_ = self.salidas / f"{nombre}.onnx"
+        if not onnx_.is_file():
+            return False
+        ops = self.python("-c", "import onnx, sys; print(' '.join(sorted({n.op_type for n in "
+                          "onnx.load(sys.argv[1]).graph.node})))", onnx_,
+                          capturar=True).splitlines()[-1].split()
+        if cfg.get("act", "relu") == "relu6":
+            return "Clip" in ops and "Relu" not in ops
+        return "Relu" in ops
 
     # -- evaluación ----------------------------------------------------------
     def medir_validacion(self, nombre: str, device="cpu") -> dict:

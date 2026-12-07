@@ -1,0 +1,76 @@
+{
+  "modelo": "bronce_b_kd_qat_lr0.0005",
+  "base": "salidas\\bronce_b_kd_T4_a0.9.pth",
+  "tecnica": "QAT esp-ppq (S3)",
+  "args": {
+    "base": "salidas\\bronce_b_kd_T4_a0.9.pth",
+    "nombre": "bronce_b_kd_qat_lr0.0005",
+    "epocas": "10",
+    "lr": "0.0005",
+    "wd": "0.0001",
+    "bs": "128",
+    "alpha": "0.5",
+    "T": "2.0",
+    "seed": "0",
+    "salidas": "salidas",
+    "max_pasos": "0"
+  },
+  "mejor_epoca": 7,
+  "int8_val_mejor": 0.6452762923351159,
+  "historia": [
+    {
+      "epoca": 0,
+      "int8_val": 0.6256684491978609
+    },
+    {
+      "epoca": 1,
+      "int8_val": 0.6390374331550802,
+      "seg": 188
+    },
+    {
+      "epoca": 2,
+      "int8_val": 0.6408199643493762,
+      "seg": 424
+    },
+    {
+      "epoca": 3,
+      "int8_val": 0.6334670231729055,
+      "seg": 612
+    },
+    {
+      "epoca": 4,
+      "int8_val": 0.6316844919786097,
+      "seg": 740
+    },
+    {
+      "epoca": 5,
+      "int8_val": 0.6348039215686274,
+      "seg": 819
+    },
+    {
+      "epoca": 6,
+      "int8_val": 0.6327985739750446,
+      "seg": 899
+    },
+    {
+      "epoca": 7,
+      "int8_val": 0.6452762923351159,
+      "seg": 980
+    },
+    {
+      "epoca": 8,
+      "int8_val": 0.5866755793226381,
+      "seg": 1062
+    },
+    {
+      "epoca": 9,
+      "int8_val": 0.624777183600713,
+      "seg": 1142
+    },
+    {
+      "epoca": 10,
+      "int8_val": 0.6383689839572193,
+      "seg": 1224
+    }
+  ]
+}

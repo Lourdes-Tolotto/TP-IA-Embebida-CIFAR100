@@ -1,0 +1,42 @@
+[
+  {
+    "experimento": "compacta_v2_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": ".espdl estimado 119 KB",
+    "fecha": "2026-12-07 23:08",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 24, 1, 2, 1), ('basic', 24, 1, 1, 1), ('basic', 32, 3, 2, 1), ('basic', 40, 1, 2, 1)]}",
+    "parametros": 96500,
+    "macs": 7111584,
+    "pico_activaciones_bytes": 20480
+  },
+  {
+    "experimento": "compacta_v2_kd_400ep",
+    "tecnica": "Destilación 400 ép. (T=4, α=0.9)",
+    "notas": "",
+    "fecha": "2026-12-07 23:54",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 24, 1, 2, 1), ('basic', 24, 1, 1, 1), ('basic', 32, 3, 2, 1), ('basic', 40, 1, 2, 1)]}",
+    "parametros": 96836,
+    "macs": 7111584,
+    "pico_activaciones_bytes": 20480,
+    "pesos_bytes": 125744,
+    "acc_float": 0.6185383244206774,
+    "acc_int8": 0.608957219251337,
+    "particion": "validacion",
+    "score": 0.09297496911540098
+  },
+  {
+    "experimento": "compacta_v2_kd_400ep_qat_lr0.0005_20ep",
+    "tecnica": "QAT esp-ppq S3 (lr=0.0005, 20 ép.)",
+    "notas": "Sobre compacta_v2_kd_400ep; mejor época 18",
+    "fecha": "2026-12-07 23:58",
+    "cfg": "{'stem': (16, 1), 'stages': [('dws', 24, 1, 2, 1), ('basic', 24, 1, 1, 1), ('basic', 32, 3, 2, 1), ('basic', 40, 1, 2, 1)]}",
+    "parametros": 96836,
+    "macs": 7111584,
+    "pico_activaciones_bytes": 20480,
+    "pesos_bytes": 125440,
+    "acc_float": 0.6216577540106952,
+    "acc_int8": 0.6200980392156863,
+    "particion": "validacion",
+    "score": 0.09281855189304156
+  }
+]

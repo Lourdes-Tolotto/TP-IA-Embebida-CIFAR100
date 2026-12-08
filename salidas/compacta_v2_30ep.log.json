@@ -1,0 +1,50 @@
+{
+  "modelo": "compacta_v2_30ep",
+  "args": {
+    "modelo": "compacta_v2_30ep",
+    "epocas": "30",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "compacta_v2_30ep",
+    "salidas": "C:\\Users\\santi\\OneDrive\\Documentos\\CEIA\\repo_ceia\\ia_embebida\\TP-IA-Embebida-CIFAR100\\tp_cifar100\\salidas"
+  },
+  "parametros": 97284,
+  "val_final": 0.5594,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.22,
+      "seg": 113
+    },
+    {
+      "epoca": 10,
+      "val": 0.3118,
+      "seg": 228
+    },
+    {
+      "epoca": 15,
+      "val": 0.3698,
+      "seg": 343
+    },
+    {
+      "epoca": 20,
+      "val": 0.4166,
+      "seg": 459
+    },
+    {
+      "epoca": 25,
+      "val": 0.5236,
+      "seg": 574
+    },
+    {
+      "epoca": 30,
+      "val": 0.5594,
+      "seg": 690
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "modelo": "plata_h_30ep",
+  "args": {
+    "modelo": "plata_h_30ep",
+    "epocas": "30",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "plata_h_30ep",
+    "salidas": "C:\\Users\\santi\\OneDrive\\Documentos\\CEIA\\repo_ceia\\ia_embebida\\TP-IA-Embebida-CIFAR100\\tp_cifar100\\salidas"
+  },
+  "parametros": 99476,
+  "val_final": 0.5472,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.2372,
+      "seg": 113
+    },
+    {
+      "epoca": 10,
+      "val": 0.3352,
+      "seg": 228
+    },
+    {
+      "epoca": 15,
+      "val": 0.3984,
+      "seg": 341
+    },
+    {
+      "epoca": 20,
+      "val": 0.4324,
+      "seg": 453
+    },
+    {
+      "epoca": 25,
+      "val": 0.5124,
+      "seg": 567
+    },
+    {
+      "epoca": 30,
+      "val": 0.5472,
+      "seg": 681
+    }
+  ]
+}

@@ -225,6 +225,37 @@ class TP:
             return "Clip" in ops and "Relu" not in ops
         return "Relu" in ops
 
+    def acortar_nombres(self, nombre: str) -> None:
+        """Reemplaza los nombres de nodos y tensores de <nombre>.onnx por n0, t0, ...
+
+        No cambia el cálculo: sólo el texto que esp-ppq copia al .espdl (unos 4 KB
+        menos en la compacta). La entrada y la salida conservan su nombre. Es idempotente.
+        """
+        codigo = r"""
+import sys, onnx
+ruta = sys.argv[1]
+m = onnx.load(ruta)
+g = m.graph
+fijos = {v.name for v in g.input} | {v.name for v in g.output}
+mapa = {}
+def corto(x):
+    if not x or x in fijos:
+        return x
+    return mapa.setdefault(x, f"t{len(mapa)}")
+for i, nodo in enumerate(g.node):
+    nodo.name = f"n{i}"
+    nodo.input[:] = [corto(x) for x in nodo.input]
+    nodo.output[:] = [corto(x) for x in nodo.output]
+for t in g.initializer:
+    t.name = corto(t.name)
+for v in g.value_info:
+    v.name = corto(v.name)
+onnx.checker.check_model(m)
+onnx.save(m, ruta)
+print(f"nombres acortados: {len(g.node)} nodos, {len(mapa)} tensores")
+"""
+        self.python("-c", codigo, self.salidas / f"{nombre}.onnx")
+
     # -- evaluación ----------------------------------------------------------
     def medir_validacion(self, nombre: str, device="cpu") -> dict:
         """Cuantiza con la configuración del evaluador y mide en validación.

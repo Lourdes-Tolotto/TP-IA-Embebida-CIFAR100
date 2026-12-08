@@ -1,0 +1,126 @@
+{
+  "modelo": "compacta_v2_kd_400ep_a0.7_qat_lr0.0005_20ep",
+  "base": "/content/drive/MyDrive/tp_cifar100_salidas/compacta_v2_kd_400ep_a0.7.pth",
+  "tecnica": "QAT esp-ppq (S3)",
+  "args": {
+    "base": "/content/drive/MyDrive/tp_cifar100_salidas/compacta_v2_kd_400ep_a0.7.pth",
+    "nombre": "compacta_v2_kd_400ep_a0.7_qat_lr0.0005_20ep",
+    "epocas": "20",
+    "lr": "0.0005",
+    "wd": "0.0001",
+    "bs": "128",
+    "alpha": "0.5",
+    "T": "2.0",
+    "seed": "0",
+    "salidas": "/content/drive/MyDrive/tp_cifar100_salidas",
+    "max_pasos": "0"
+  },
+  "mejor_epoca": 20,
+  "int8_val_mejor": 0.6294563279857398,
+  "historia": [
+    {
+      "epoca": 0,
+      "int8_val": 0.6221033868092691
+    },
+    {
+      "epoca": 1,
+      "int8_val": 0.6138591800356507,
+      "seg": 18
+    },
+    {
+      "epoca": 2,
+      "int8_val": 0.6227718360071302,
+      "seg": 35
+    },
+    {
+      "epoca": 3,
+      "int8_val": 0.6225490196078431,
+      "seg": 52
+    },
+    {
+      "epoca": 4,
+      "int8_val": 0.6221033868092691,
+      "seg": 68
+    },
+    {
+      "epoca": 5,
+      "int8_val": 0.6165329768270945,
+      "seg": 84
+    },
+    {
+      "epoca": 6,
+      "int8_val": 0.6156417112299465,
+      "seg": 100
+    },
+    {
+      "epoca": 7,
+      "int8_val": 0.6232174688057041,
+      "seg": 117
+    },
+    {
+      "epoca": 8,
+      "int8_val": 0.6187611408199644,
+      "seg": 134
+    },
+    {
+      "epoca": 9,
+      "int8_val": 0.6194295900178253,
+      "seg": 150
+    },
+    {
+      "epoca": 10,
+      "int8_val": 0.6225490196078431,
+      "seg": 167
+    },
+    {
+      "epoca": 11,
+      "int8_val": 0.625445632798574,
+      "seg": 184
+    },
+    {
+      "epoca": 12,
+      "int8_val": 0.624554367201426,
+      "seg": 200
+    },
+    {
+      "epoca": 13,
+      "int8_val": 0.6227718360071302,
+      "seg": 216
+    },
+    {
+      "epoca": 14,
+      "int8_val": 0.625222816399287,
+      "seg": 233
+    },
+    {
+      "epoca": 15,
+      "int8_val": 0.6258912655971479,
+      "seg": 249
+    },
+    {
+      "epoca": 16,
+      "int8_val": 0.6236631016042781,
+      "seg": 266
+    },
+    {
+      "epoca": 17,
+      "int8_val": 0.624554367201426,
+      "seg": 283
+    },
+    {
+      "epoca": 18,
+      "int8_val": 0.6258912655971479,
+      "seg": 300
+    },
+    {
+      "epoca": 19,
+      "int8_val": 0.6285650623885918,
+      "seg": 317
+    },
+    {
+      "epoca": 20,
+      "int8_val": 0.6294563279857398,
+      "seg": 333
+    }
+  ]
+}

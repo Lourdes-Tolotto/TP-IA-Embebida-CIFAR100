@@ -1,0 +1,14 @@
+{
+  "modelo": "compacta_v2_44_kd_400ep_qat_lr0.0005_20ep.onnx",
+  "parametros": 101552,
+  "macs": 7180848,
+  "pico_activaciones_bytes": 20480,
+  "pico_en": "Conv n2",
+  "pesos_bytes": 125040,
+  "acc_int8": 0.6159,
+  "acc_float": 0.6155,
+  "niveles": [],
+  "nivel": null,
+  "compite": false,
+  "score": 0.09288813545279548
+}

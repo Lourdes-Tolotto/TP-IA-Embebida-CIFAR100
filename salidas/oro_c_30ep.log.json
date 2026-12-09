@@ -1,0 +1,50 @@
+{
+  "modelo": "oro_c_30ep",
+  "args": {
+    "modelo": "oro_c_30ep",
+    "epocas": "30",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "oro_c_30ep",
+    "salidas": "/content/drive/MyDrive/tp_cifar100_salidas"
+  },
+  "parametros": 42676,
+  "val_final": 0.503,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.2504,
+      "seg": 21
+    },
+    {
+      "epoca": 10,
+      "val": 0.3384,
+      "seg": 36
+    },
+    {
+      "epoca": 15,
+      "val": 0.3658,
+      "seg": 51
+    },
+    {
+      "epoca": 20,
+      "val": 0.4028,
+      "seg": 65
+    },
+    {
+      "epoca": 25,
+      "val": 0.4856,
+      "seg": 80
+    },
+    {
+      "epoca": 30,
+      "val": 0.503,
+      "seg": 95
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+[
+  {
+    "experimento": "oro_a_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": "",
+    "fecha": "2026-12-08 23:07",
+    "cfg": "{'stem': (12, 1), 'stages': [('dws', 32, 1, 2, 1), ('dws', 32, 1, 1, 1), ('dws', 64, 1, 2, 1), ('dws', 64, 2, 1, 1), ('dws', 104, 1, 2, 1), ('dws', 104, 1, 1, 1)]}",
+    "parametros": 43504,
+    "macs": 1855264,
+    "pico_activaciones_bytes": 16384
+  },
+  {
+    "experimento": "oro_b_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": "",
+    "fecha": "2026-12-08 23:07",
+    "cfg": "{'stem': (16, 2), 'stages': [('dws', 32, 1, 1, 1), ('dws', 64, 1, 2, 1), ('dws', 64, 2, 1, 1), ('dws', 112, 1, 2, 1), ('dws', 112, 1, 1, 1)]}",
+    "parametros": 45588,
+    "macs": 1377984,
+    "pico_activaciones_bytes": 12288
+  },
+  {
+    "experimento": "oro_c_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": "",
+    "fecha": "2026-12-08 23:07",
+    "cfg": "{'stem': (12, 1), 'stages': [('dws', 24, 1, 2, 1), ('dws', 56, 1, 2, 1), ('dws', 56, 2, 1, 1), ('dws', 112, 1, 2, 1), ('dws', 112, 1, 1, 1)]}",
+    "parametros": 41392,
+    "macs": 1335360,
+    "pico_activaciones_bytes": 15360
+  },
+  {
+    "experimento": "oro_d_arq",
+    "tecnica": "Arquitectura (sin entrenar)",
+    "notas": "",
+    "fecha": "2026-12-08 23:08",
+    "cfg": "{'stem': (16, 2), 'stages': [('dws', 40, 1, 1, 1), ('dws', 80, 1, 2, 1), ('dws', 80, 2, 1, 1), ('dws', 128, 1, 2, 1)]}",
+    "parametros": 43140,
+    "macs": 1638656,
+    "pico_activaciones_bytes": 14336
+  }
+]

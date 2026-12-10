@@ -1,0 +1,176 @@
+{
+  "modelo": "plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep",
+  "base": "/content/drive/MyDrive/tp_cifar100_salidas/plata_dws_c_kd_400ep_a0.5.pth",
+  "tecnica": "QAT esp-ppq (S3)",
+  "args": {
+    "base": "/content/drive/MyDrive/tp_cifar100_salidas/plata_dws_c_kd_400ep_a0.5.pth",
+    "nombre": "plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep",
+    "epocas": "30",
+    "lr": "0.0005",
+    "wd": "0.0001",
+    "bs": "128",
+    "alpha": "0.5",
+    "T": "2.0",
+    "seed": "0",
+    "salidas": "/content/drive/MyDrive/tp_cifar100_salidas",
+    "max_pasos": "0"
+  },
+  "mejor_epoca": 27,
+  "int8_val_mejor": 0.6853832442067737,
+  "historia": [
+    {
+      "epoca": 0,
+      "int8_val": 0.6729055258467023
+    },
+    {
+      "epoca": 1,
+      "int8_val": 0.6575311942959001,
+      "seg": 18
+    },
+    {
+      "epoca": 2,
+      "int8_val": 0.6709001782531194,
+      "seg": 36
+    },
+    {
+      "epoca": 3,
+      "int8_val": 0.6706773618538324,
+      "seg": 54
+    },
+    {
+      "epoca": 4,
+      "int8_val": 0.6706773618538324,
+      "seg": 72
+    },
+    {
+      "epoca": 5,
+      "int8_val": 0.678030303030303,
+      "seg": 89
+    },
+    {
+      "epoca": 6,
+      "int8_val": 0.6733511586452763,
+      "seg": 107
+    },
+    {
+      "epoca": 7,
+      "int8_val": 0.6740196078431373,
+      "seg": 125
+    },
+    {
+      "epoca": 8,
+      "int8_val": 0.6807040998217468,
+      "seg": 143
+    },
+    {
+      "epoca": 9,
+      "int8_val": 0.6749108734402852,
+      "seg": 161
+    },
+    {
+      "epoca": 10,
+      "int8_val": 0.6749108734402852,
+      "seg": 178
+    },
+    {
+      "epoca": 11,
+      "int8_val": 0.67825311942959,
+      "seg": 196
+    },
+    {
+      "epoca": 12,
+      "int8_val": 0.6798128342245989,
+      "seg": 213
+    },
+    {
+      "epoca": 13,
+      "int8_val": 0.6691176470588235,
+      "seg": 231
+    },
+    {
+      "epoca": 14,
+      "int8_val": 0.6798128342245989,
+      "seg": 249
+    },
+    {
+      "epoca": 15,
+      "int8_val": 0.6820409982174688,
+      "seg": 267
+    },
+    {
+      "epoca": 16,
+      "int8_val": 0.6762477718360071,
+      "seg": 284
+    },
+    {
+      "epoca": 17,
+      "int8_val": 0.6751336898395722,
+      "seg": 302
+    },
+    {
+      "epoca": 18,
+      "int8_val": 0.6760249554367201,
+      "seg": 320
+    },
+    {
+      "epoca": 19,
+      "int8_val": 0.678030303030303,
+      "seg": 338
+    },
+    {
+      "epoca": 20,
+      "int8_val": 0.6836007130124777,
+      "seg": 355
+    },
+    {
+      "epoca": 21,
+      "int8_val": 0.6802584670231729,
+      "seg": 373
+    },
+    {
+      "epoca": 22,
+      "int8_val": 0.6733511586452763,
+      "seg": 391
+    },
+    {
+      "epoca": 23,
+      "int8_val": 0.6773618538324421,
+      "seg": 410
+    },
+    {
+      "epoca": 24,
+      "int8_val": 0.6771390374331551,
+      "seg": 428
+    },
+    {
+      "epoca": 25,
+      "int8_val": 0.6822638146167558,
+      "seg": 446
+    },
+    {
+      "epoca": 26,
+      "int8_val": 0.6820409982174688,
+      "seg": 464
+    },
+    {
+      "epoca": 27,
+      "int8_val": 0.6853832442067737,
+      "seg": 482
+    },
+    {
+      "epoca": 28,
+      "int8_val": 0.6847147950089126,
+      "seg": 501
+    },
+    {
+      "epoca": 29,
+      "int8_val": 0.6809269162210339,
+      "seg": 519
+    },
+    {
+      "epoca": 30,
+      "int8_val": 0.6844919786096256,
+      "seg": 537
+    }
+  ]
+}

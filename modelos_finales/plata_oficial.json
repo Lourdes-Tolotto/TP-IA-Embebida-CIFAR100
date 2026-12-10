@@ -1,0 +1,17 @@
+{
+  "modelo": "plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep.onnx",
+  "parametros": 94820,
+  "macs": 4824128,
+  "pico_activaciones_bytes": 24576,
+  "pico_en": "Conv n6",
+  "pesos_bytes": 116992,
+  "acc_int8": 0.6733,
+  "acc_float": 0.673,
+  "niveles": [
+    "Bronce",
+    "Plata"
+  ],
+  "nivel": "Plata",
+  "compite": true,
+  "score": 0.07937680749696902
+}

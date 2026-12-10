@@ -22,6 +22,8 @@ El ResNet-56 de referencia tiene 125,75 M MACs, 48 KB de pico y un `.espdl` de 9
 
 El modelo de Plata también cumple Bronce, y con mejor accuracy y menor score que el de Bronce. Por eso es el que **compite** (score 0,0794). El de Oro no compite porque no llega al 63 % de Bronce. Cada modelo tiene en `salidas/` su `.onnx`, su `.espdl`, el checkpoint `.pth`, el log de entrenamiento y el JSON de la evaluación oficial (`*_oficial.json`).
 
+**Entrega:** la carpeta [modelos_finales/](modelos_finales/README.md) tiene el mejor modelo de cada nivel como `bronce.onnx`, `plata.onnx` y `oro.onnx`, con su `.espdl`, checkpoint, log, resultado oficial y un README con las características de cada uno. Como el modelo de Plata también es el mejor en Bronce, `bronce.onnx` es ese mismo modelo; `bronce_b` queda en `salidas/` como el primer modelo que cumplió Bronce. La carpeta se regenera con [actualizar_modelos_finales.py](actualizar_modelos_finales.py) cada vez que hay una evaluación oficial nueva.
+
 ### Arquitecturas
 
 Todas usan los bloques de `modelos.py` de la cátedra.

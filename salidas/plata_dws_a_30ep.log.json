@@ -1,0 +1,50 @@
+{
+  "modelo": "plata_dws_a_30ep",
+  "args": {
+    "modelo": "plata_dws_a_30ep",
+    "epocas": "30",
+    "lr": "0.1",
+    "wd": "0.0005",
+    "bs": "128",
+    "teacher": "None",
+    "alpha": "0.9",
+    "T": "4.0",
+    "seed": "0",
+    "nombre": "plata_dws_a_30ep",
+    "salidas": "/content/drive/MyDrive/tp_cifar100_salidas"
+  },
+  "parametros": 101668,
+  "val_final": 0.6112,
+  "historia": [
+    {
+      "epoca": 5,
+      "val": 0.3182,
+      "seg": 25
+    },
+    {
+      "epoca": 10,
+      "val": 0.3646,
+      "seg": 44
+    },
+    {
+      "epoca": 15,
+      "val": 0.465,
+      "seg": 62
+    },
+    {
+      "epoca": 20,
+      "val": 0.5114,
+      "seg": 80
+    },
+    {
+      "epoca": 25,
+      "val": 0.5698,
+      "seg": 98
+    },
+    {
+      "epoca": 30,
+      "val": 0.6112,
+      "seg": 117
+    }
+  ]
+}

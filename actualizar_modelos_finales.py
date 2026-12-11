@@ -1,16 +1,13 @@
-"""Arma la carpeta modelos_finales/ con el mejor modelo de cada nivel.
+"""Arma la carpeta modelos_finales/ con los modelos fijados para la entrega.
 
 Uso (desde la raíz del repo):
 
     python actualizar_modelos_finales.py
 
-Recorre las evaluaciones oficiales en test (salidas/*_oficial.json, las que deja
-`tp.evaluar_oficial`). Para cada nivel elige, entre los modelos que lo cumplen según
-evaluar.py, el de mayor accuracy int8 en test (a igual accuracy, el de menor score).
-Copia sus archivos como modelos_finales/<nivel>.* y regenera modelos_finales/README.md.
-
-Para incorporar un modelo nuevo alcanza con evaluarlo oficialmente y volver a correr
-este script. Sólo usa la biblioteca estándar.
+Copia los archivos de los modelos declarados en MODELOS_FINALES y regenera
+modelos_finales/README.md. Los resultados oficiales se usan para verificar los
+niveles declarados y documentar sus métricas, no para elegir modelos.
+Sólo usa la biblioteca estándar.
 """
 
 from __future__ import annotations
@@ -28,6 +25,13 @@ NIVELES = {  # nivel: (pesos_max, pico_max, macs_max, acc_min), como en ENUNCIAD
     "Bronce": (163_840, 32_768, 30_000_000, 0.63),
     "Plata": (131_072, 24_576, 8_000_000, 0.62),
     "Oro": (65_536, 16_384, 2_000_000, 0.52),
+}
+MODELO_BRONCE_PLATA = "plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep"
+MODELO_ORO = "oro_a_kd_400ep_a0.5_qat_lr0.0005_20ep"
+MODELOS_FINALES = {
+    "Bronce": MODELO_BRONCE_PLATA,
+    "Plata": MODELO_BRONCE_PLATA,
+    "Oro": MODELO_ORO,
 }
 SUFIJOS = (".onnx", ".espdl", ".pth", ".log.json")
 
@@ -121,31 +125,39 @@ def cfg_de(nombre: str, filas) -> dict | None:
     return None
 
 
-def elegir() -> dict[str, dict]:
-    oficiales = []
-    for ruta in SALIDAS.glob("*_oficial.json"):
-        r = leer(ruta)
-        r["nombre"] = ruta.name[: -len("_oficial.json")]
-        oficiales.append(r)
-    ganadores = {}
-    for nivel in NIVELES:
-        cumplen = [r for r in oficiales if nivel in (r.get("niveles") or [])]
-        if cumplen:
-            ganadores[nivel] = max(cumplen, key=lambda r: (r["acc_int8"], -r["score"]))
-    return ganadores
+def cargar_modelos_finales() -> dict[str, dict]:
+    """Carga y verifica sólo los modelos declarados, antes de copiar archivos."""
+    oficiales = {}
+    for nombre in dict.fromkeys(MODELOS_FINALES.values()):
+        ruta = SALIDAS / f"{nombre}_oficial.json"
+        archivos = [ruta, *(SALIDAS / f"{nombre}{suf}" for suf in SUFIJOS)]
+        faltantes = [p.name for p in archivos if not p.is_file()]
+        if faltantes:
+            raise SystemExit(f"Faltan archivos en salidas/ para {nombre}: {', '.join(faltantes)}.")
+        resultado = leer(ruta)
+        if resultado.get("modelo") != f"{nombre}.onnx":
+            raise SystemExit(f"{ruta.name} no corresponde al modelo {nombre}.onnx.")
+        oficiales[nombre] = {**resultado, "nombre": nombre}
+
+    finales = {}
+    for nivel, nombre in MODELOS_FINALES.items():
+        resultado = oficiales[nombre]
+        if nivel not in (resultado.get("niveles") or []):
+            raise SystemExit(f"El evaluador oficial no acredita {nivel} para {nombre}.")
+        finales[nivel] = resultado
+    return finales
 
 
 def main():
+    finales = cargar_modelos_finales()
     filas = registros()
-    ganadores = elegir()
     DESTINO.mkdir(exist_ok=True)
     resumen = {}
-    for nivel, r in ganadores.items():
+    for nivel, r in finales.items():
         base = nivel.lower()
         for suf in SUFIJOS:
             origen = SALIDAS / f"{r['nombre']}{suf}"
-            if origen.is_file():
-                shutil.copy2(origen, DESTINO / f"{base}{suf}")
+            shutil.copy2(origen, DESTINO / f"{base}{suf}")
         shutil.copy2(SALIDAS / f"{r['nombre']}_oficial.json", DESTINO / f"{base}_oficial.json")
         resumen[nivel] = {
             "modelo": r["nombre"],
@@ -164,10 +176,10 @@ def main():
 
 def readme(resumen: dict) -> str:
     l = ["# Modelos finales", "",
-         "El mejor modelo de cada nivel, elegido entre los evaluados oficialmente en test "
-         "(`salidas/*_oficial.json`): el de mayor accuracy int8 entre los que cumplen el nivel según "
-         "`evaluar.py`. **Este archivo lo genera [`actualizar_modelos_finales.py`](../actualizar_modelos_finales.py); "
-         "no lo edites a mano.**", "",
+         "El script empaqueta los modelos declarados en `MODELOS_FINALES`. "
+         "Los resultados oficiales en test se usan para reportar las métricas y verificar "
+         "qué niveles cumplen esos modelos. **Este archivo lo genera "
+         "[`actualizar_modelos_finales.py`](../actualizar_modelos_finales.py); no lo edites a mano.**", "",
          "| Nivel | Archivo | `.espdl` | Pico | MACs | INT8 test | Float test | Cumple | Score |",
          "|---|---|---:|---:|---:|---:|---:|---|---:|"]
     for nivel, m in resumen.items():
@@ -190,8 +202,8 @@ def readme(resumen: dict) -> str:
         repetidos.setdefault(m["modelo"], []).append(nivel)
     for modelo, niveles in repetidos.items():
         if len(niveles) > 1:
-            l += ["", f"{' y '.join(niveles)} son el mismo modelo (`{modelo}`): cumple los dos niveles y "
-                      f"es el mejor en ambos. Sus archivos están repetidos para que cada nivel quede completo."]
+            l += ["", f"{' y '.join(niveles)} son el mismo modelo (`{modelo}`): cumple los dos niveles. "
+                      f"Sus archivos se copian con los dos nombres para mantener la estructura de la entrega."]
 
     l += ["", "Archivos de cada nivel:", "",
           "- `<nivel>.onnx`: el modelo que se entrega y que evalúa `evaluar.py`.",
@@ -222,10 +234,11 @@ def readme(resumen: dict) -> str:
             l += ["", f"Notebook: [{m['notebook']}](../{m['notebook']})."]
 
     l += ["", "## Cómo actualizar", "",
-          "1. Elegí el modelo nuevo con la validación y evaluálo oficialmente (`tp.evaluar_oficial`, "
-          "última sección de cada notebook). Deja `salidas/<modelo>_oficial.json` y el `.espdl`.",
-          "2. Desde la raíz del repo, corré `python actualizar_modelos_finales.py`. "
-          "Si el modelo nuevo es mejor en algún nivel, reemplaza sus archivos y este README.", ""]
+          "1. Si cambia un modelo, fijá su export a partir de la validación y actualizá "
+          "`MODELOS_FINALES` en el script.",
+          "2. Dejá sus artefactos y el resultado del evaluador oficial en `salidas/`.",
+          "3. Desde la raíz del repo, corré `python actualizar_modelos_finales.py`. "
+          "El script verifica los niveles declarados y regenera el paquete.", ""]
     return "\n".join(l)
 
 

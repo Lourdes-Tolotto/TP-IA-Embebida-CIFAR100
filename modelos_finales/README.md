@@ -1,6 +1,6 @@
 # Modelos finales
 
-El mejor modelo de cada nivel, elegido entre los evaluados oficialmente en test (`salidas/*_oficial.json`): el de mayor accuracy int8 entre los que cumplen el nivel según `evaluar.py`. **Este archivo lo genera [`actualizar_modelos_finales.py`](../actualizar_modelos_finales.py); no lo edites a mano.**
+El script empaqueta los modelos declarados en `MODELOS_FINALES`. Los resultados oficiales en test se usan para reportar las métricas y verificar qué niveles cumplen esos modelos. **Este archivo lo genera [`actualizar_modelos_finales.py`](../actualizar_modelos_finales.py); no lo edites a mano.**
 
 | Nivel | Archivo | `.espdl` | Pico | MACs | INT8 test | Float test | Cumple | Score |
 |---|---|---:|---:|---:|---:|---:|---|---:|
@@ -18,7 +18,7 @@ Límites del enunciado:
 
 **Competencia:** participa el de menor score entre los que cumplen Bronce: `plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep`, con score 0,0794.
 
-Bronce y Plata son el mismo modelo (`plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep`): cumple los dos niveles y es el mejor en ambos. Sus archivos están repetidos para que cada nivel quede completo.
+Bronce y Plata son el mismo modelo (`plata_dws_c_kd_400ep_a0.5_qat_lr0.0005_30ep`): cumple los dos niveles. Sus archivos se copian con los dos nombres para mantener la estructura de la entrega.
 
 Archivos de cada nivel:
 
@@ -75,5 +75,6 @@ Notebook: [IAE_Oro.ipynb](../IAE_Oro.ipynb).
 
 ## Cómo actualizar
 
-1. Elegí el modelo nuevo con la validación y evaluálo oficialmente (`tp.evaluar_oficial`, última sección de cada notebook). Deja `salidas/<modelo>_oficial.json` y el `.espdl`.
-2. Desde la raíz del repo, corré `python actualizar_modelos_finales.py`. Si el modelo nuevo es mejor en algún nivel, reemplaza sus archivos y este README.
+1. Si cambia un modelo, fijá su export a partir de la validación y actualizá `MODELOS_FINALES` en el script.
+2. Dejá sus artefactos y el resultado del evaluador oficial en `salidas/`.
+3. Desde la raíz del repo, corré `python actualizar_modelos_finales.py`. El script verifica los niveles declarados y regenera el paquete.
